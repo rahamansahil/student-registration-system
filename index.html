@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student Registration System</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <!-- Header -->
+        <header class="header">
+            <h1>Student Registration System</h1>
+            <p class="description">Register and manage student information</p>
+        </header>
+
+        <!-- Main Content -->
+        <main>
+            <!-- Registration Form -->
+            <section class="form-section">
+                <h2>Register New Student</h2>
+                <form id="registrationForm" class="registration-form">
+                    <div class="form-group">
+                        <label for="studentName">Student Name *</label>
+                        <input type="text" id="studentName" placeholder="Enter full name" required>
+                        <div class="error" id="nameError"></div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="studentID">Student ID *</label>
+                        <input type="text" id="studentID" placeholder="Enter student ID" required>
+                        <div class="error" id="idError"></div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="studentEmail">Email *</label>
+                        <input type="email" id="studentEmail" placeholder="Enter email" required>
+                        <div class="error" id="emailError"></div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="contactNumber">Phone Number *</label>
+                        <input type="text" id="contactNumber" placeholder="Enter 10-digit number" required>
+                        <div class="error" id="phoneError"></div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="studentClass">Class</label>
+                        <input type="text" id="studentClass" placeholder="Enter class">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="studentAddress">Address</label>
+                        <textarea id="studentAddress" rows="3" placeholder="Enter address"></textarea>
+                    </div>
+
+                    <div class="form-buttons">
+                        <button type="submit" class="btn btn-submit" id="submitBtn">
+                            Register Student
+                        </button>
+                        <button type="button" class="btn btn-clear" id="clearBtn">
+                            Clear Form
+                        </button>
+                    </div>
+                </form>
+            </section>
+
+            <!-- Display Section -->
+            <section class="display-section">
+                <div class="section-header">
+                    <h2>Registered Students</h2>
+                    <div class="count">Total: <span id="recordsCount">0</span></div>
+                </div>
+
+                <div class="table-container" id="tableContainer">
+                    <p class="no-data">No students registered yet</p>
+                </div>
+
+                <div class="controls">
+                    <button class="btn btn-delete" id="clearAllBtn">Clear All Records</button>
+                </div>
+            </section>
+        </main>
+
+        <!-- Footer -->
+        <footer class="footer">
+            <p>Student Registration System<span id="currentYear"></span></p>
+        </footer>
+
+        <!-- Delete Modal -->
+        <div class="modal" id="deleteModal">
+            <div class="modal-content">
+                <h3>Delete Student</h3>
+                <p>Are you sure you want to delete this student?</p>
+                <div class="modal-buttons">
+                    <button class="btn btn-delete" id="confirmDeleteBtn">Delete</button>
+                    <button class="btn btn-cancel" id="cancelDeleteBtn">Cancel</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Notification -->
+        <div class="notification" id="notification"></div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
